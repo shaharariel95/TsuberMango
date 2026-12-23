@@ -1,10 +1,14 @@
 // Process entry point: startup side effects + listen. The Express app itself lives
 // in app.js so the API tests can import it without binding a port.
 require("dotenv").config({ quiet: true });
+const fs = require("fs");
+const path = require("path");
 const logger = require("./utils/logger");
 const { app, db, usersCol } = require("./app");
 
-// 🌱 Seed Firestore users collection from users.json on startup (if empty)
+const SEED_FILE = path.join(__dirname, "users.json");
+
+// 🌱 Seed Firestore users collection from the local, untracked users.json on startup (if empty)
 async function seedUsersIfEmpty() {
   try {
     const snapshot = await usersCol().limit(1).get();
@@ -12,7 +16,11 @@ async function seedUsersIfEmpty() {
       logger.info("Firestore users collection already seeded — skipping.");
       return;
     }
-    const SEED_USERS = require("./users.json");
+    if (!fs.existsSync(SEED_FILE)) {
+      logger.error("Firestore users collection is empty and no users.json seed file exists — nobody can sign in.");
+      return;
+    }
+    const SEED_USERS = require(SEED_FILE);
     const batch = db.batch();
     for (const [email, role] of Object.entries(SEED_USERS)) {
       batch.set(usersCol().doc(email), { role });

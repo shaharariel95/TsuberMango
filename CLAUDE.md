@@ -77,6 +77,6 @@ breaks and scrolling stops working. Current pages that do this: `Destination.vue
 2. **Auth checks** — backend endpoints need `verifyFirebaseToken` + `ensureCenterAccess`; admin ones also need `ensureAdmin`. Frontend routes use `meta: { requiresAuth, requiresAdmin }`.
 3. **Tailwind only** — use Tailwind utility classes; avoid scoped vanilla CSS unless truly necessary.
 4. **Logging** — add `logger.info` / `logger.error` calls in any new controller or service method.
-5. **Users live in Firestore** — the `users` collection is the authorization source. Add/remove users via the admin UI or the `/api/admin/users` endpoints. `users.json` is only a first-boot seed; editing it does not change an already-seeded database.
+5. **Users live in Firestore** — the `users` collection is the authorization source. Add/remove users via the admin UI or the `/api/admin/users` endpoints. `users.json` is only a local, gitignored first-boot seed; editing it does not change an already-seeded database.
 6. **Hebrew / RTL** — the app UI is Hebrew. Keep labels and messages in Hebrew where consistent with existing code. **Everything dev-facing — docs, comments, logs, commit messages, planning — is English.**
 7. **Keep this file short.** It loads in full on every conversation. New reference material goes in `docs/`; new procedures go in `.claude/skills/`. Only add something here if getting it wrong is likely *and* costly.

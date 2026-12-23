@@ -64,7 +64,7 @@ non-obvious traps live in [CLAUDE.md](../CLAUDE.md) — this file is the "what i
 - `models/palletRecord.js` — Pallet data model + required-field validation + boolean coercion (see PalletRecord below).
 - `utils/requestContext.js` — per-request async context carrying the `X-Client-Id`, stamped on realtime events as `updatedByClient`.
 - `utils/logger.js` — Winston logger (`logger.info`, `logger.error`), console transport.
-- `users.json` — Seed-only email → role map. Copied into the Firestore `users` collection on first startup if that collection is empty; the live authorization source is Firestore, not this file.
+- `users.json` — Local-only, gitignored seed email → role map (absent from the repo; create it for a first boot). Copied into the Firestore `users` collection on first startup if that collection is empty; the live authorization source is Firestore, not this file.
 
 ### Backend scripts
 

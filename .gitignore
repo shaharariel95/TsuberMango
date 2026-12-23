@@ -10,6 +10,9 @@ ui-debug.log
 .claude/worktrees/
 .claude/settings.local.json
 
+# User seed lists real admin emails; the repo is public
+/backend/users.json
+
 # Safety net: never commit a downloaded backup
 /backups/
 /*backup*.json

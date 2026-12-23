@@ -150,8 +150,10 @@ state regardless of whether the revoke call succeeded.
 
 ### Startup seeding
 
-On boot, `seedUsersIfEmpty()` copies `users.json` into the Firestore `users` collection **only if
-that collection is empty**. After first boot, add/remove users through the admin UI /
+On boot, `seedUsersIfEmpty()` copies `backend/users.json` (an `{ "email": "role" }` map) into the
+Firestore `users` collection **only if that collection is empty**. The file is gitignored (it lists
+real admin emails and the repo is public): create it locally before a first boot against an empty
+database; if it is missing, seeding is skipped with an error log. After first boot, add/remove users through the admin UI /
 `POST /api/admin/users` — editing `users.json` has no effect on an already-seeded database.
 Adding/removing a user there also calls `syncUserClaims(email)` to keep the claim in sync.
 
