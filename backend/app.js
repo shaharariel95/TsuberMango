@@ -36,6 +36,7 @@ const usersCol = () => centerRef().collection('users');
 const configDoc = () => centerRef().collection('config').doc('global');
 
 const app = express();
+app.disable('x-powered-by');
 
 app.use(
   cors({

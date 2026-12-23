@@ -346,3 +346,10 @@ describe('realtime events carry the sending tab id', () => {
     expect(evt.updatedByClient).toBeUndefined();
   });
 });
+
+describe('response headers', () => {
+  it('does not advertise the framework (no x-powered-by)', async () => {
+    const res = await api('get', '/api/auth/me');
+    expect(res.headers['x-powered-by']).toBeUndefined();
+  });
+});
