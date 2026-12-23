@@ -109,7 +109,13 @@ app.post('/api/internal/backup', async (req, res) => {
       idToken: token,
       audience: process.env.CLOUD_RUN_SERVICE_URL,
     });
-    triggeredBy = ticket.getPayload().email || 'cloud-scheduler';
+    const payload = ticket.getPayload();
+    const schedulerEmail = process.env.SCHEDULER_SA_EMAIL;
+    if (!schedulerEmail || payload.email !== schedulerEmail || payload.email_verified !== true) {
+      logger.error(`[/api/internal/backup] OIDC caller rejected: ${payload.email}`);
+      return res.status(401).json({ error: 'Unauthorized' });
+    }
+    triggeredBy = payload.email;
     logger.info(`[/api/internal/backup] OIDC verified — triggeredBy: ${triggeredBy}`);
   } catch (err) {
     logger.error('[/api/internal/backup] OIDC verification failed:', err.message);

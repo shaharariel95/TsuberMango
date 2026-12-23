@@ -1,7 +1,7 @@
 # Cloud Scheduler — Automatic Daily Backup
 
 Daily backup fires at **02:00 AM Israel time** via Google Cloud Scheduler → `POST /api/internal/backup`.
-That endpoint verifies the OIDC token issued by Cloud Scheduler and calls `backupService.runBackup()` directly (no session needed).
+That endpoint verifies the OIDC token issued by Cloud Scheduler (audience **and** caller email) and calls `backupService.runBackup()` directly (no session needed).
 
 ---
 
@@ -11,7 +11,8 @@ That endpoint verifies the OIDC token issued by Cloud Scheduler and calls `backu
 2. Cloud Run service identity (ADC; no key file ships in the image) has `roles/storage.objectAdmin` on the GCS bucket.
 3. `GCS_BACKUP_BUCKET` env var set on Cloud Run (`tsuberi-mangos-backups`).
 4. `CLOUD_RUN_SERVICE_URL=https://api.tsuberi.com` env var set on Cloud Run.
-5. Authenticated with `gcloud` and `cloudscheduler.jobs.create` permission.
+5. `SCHEDULER_SA_EMAIL` env var set on Cloud Run to the scheduler job's OIDC service account (currently the default compute SA, same as the Cloud Run runtime SA). Without it the endpoint rejects every scheduler call.
+6. Authenticated with `gcloud` and `cloudscheduler.jobs.create` permission.
 
 ---
 
@@ -20,6 +21,7 @@ That endpoint verifies the OIDC token issued by Cloud Scheduler and calls `backu
 ```
 GCS_BACKUP_BUCKET=tsuberi-mangos-backups
 CLOUD_RUN_SERVICE_URL=https://api.tsuberi.com
+SCHEDULER_SA_EMAIL=<project-number>-compute@developer.gserviceaccount.com
 
 # Optional — dev-only shortcut to test the cron endpoint without OIDC
 CRON_SECRET=some-random-secret

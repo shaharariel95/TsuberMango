@@ -245,6 +245,7 @@ known farmer names read from `centers/{centerId}/config/global`.
 | `FRONT_CORS` | Comma-separated allowed CORS origins |
 | `FIREBASE_PROJECT_ID` | Firebase project; required when no key file is present (production) |
 | `CLOUD_RUN_SERVICE_URL` | Expected audience when verifying the Cloud Scheduler OIDC token (`/api/internal/backup`) |
+| `SCHEDULER_SA_EMAIL` | The only service account whose OIDC token `/api/internal/backup` accepts (the scheduler job's `--oidc-service-account-email`). Unset → every OIDC call is rejected |
 | `GCS_BACKUP_BUCKET` | GCS bucket backups are written to (`tsuberi-mangos-backups`). `backupService.js` throws if unset |
 | `CRON_SECRET` | Dev-only shared secret accepted by `/api/internal/backup` when `NODE_ENV≠production` |
 
